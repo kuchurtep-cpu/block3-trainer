@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный тренажёр «БЛОК 3»: rise/raise/increase, времена, предлоги, question words, лишнее слово и словообразование. Два варианта, проверка и сохранение прогресса.">
+  <meta name="theme-color" content="#f5f7fc">
+  <title>БЛОК 3 · тренировочные задания</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero">
+      <h1>🧩 БЛОК 3 <span>тренажёр</span></h1>
+      <p class="subhead">Заполни пропуски или выбери правильный вариант. В конце — проверка, разбор ошибок и сохранение прогресса.</p>
+    </header>
+
+    <details class="cheatsheet">
+      <summary>📘 Памятка по блоку</summary>
+      <div class="cheat-grid">
+        <article class="cheat-card">
+          <h3>Rise / Raise / Increase</h3>
+          <ul>
+            <li><b>rise</b> — подниматься самому: <i>the sun rises, prices rise</i>.</li>
+            <li><b>raise</b> — поднимать что-то: <i>raise your hand, raise money, raise kids</i>.</li>
+            <li><b>increase</b> — возрастать / увеличивать: <i>increase production</i>.</li>
+            <li><b>reach / achieve</b> speed.</li>
+          </ul>
+        </article>
+        <article class="cheat-card">
+          <h3>Предлоги</h3>
+          <p>talent <b>for</b>, result <b>in</b>, lead <b>to</b>, cause <b>of</b>, put up <b>with</b>, affect smth, have effect / impact <b>on</b>, compliment <b>on</b>, comment <b>on</b>, advice <b>on</b>, prevent smb <b>from</b>, limit <b>to</b>, be <b>under</b> pressure.</p>
+        </article>
+        <article class="cheat-card">
+          <h3>Словообразование</h3>
+          <p><b>danger</b> → endanger (глагол), dangerous (прил.), endangered (прил. «под угрозой исчезновения»); <b>increase</b> → increasing (прил.), increasingly (нареч.); <b>possess</b> → possession; <b>describe</b> → description, descriptive.</p>
+        </article>
+      </div>
+    </details>
+
+    <div class="toolbar" role="region" aria-label="Управление тренажёром">
+      <div class="toolbar-info">
+        <span class="progress-pill" id="overallProgress">Заполнено: 0 / 0</span>
+        <span class="score-pill" id="overallScore">Результат: —</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn-check" id="checkAll" type="button">✅ Проверить всё</button>
+        <button class="btn-reset" id="resetAll" type="button">↻ Сбросить</button>
+      </div>
+    </div>
+
+    <main class="variants">
+      <section class="variant" id="v1" aria-labelledby="v1-title">
+        <div class="variant-head">
+          <h2 id="v1-title">Вариант 1 <small>rise/raise · предлоги · словообразование · B7–B8</small></h2>
+          <span class="progress-pill" data-progress="v1">0 / 0</span>
+        </div>
+        <div id="v1-sections"></div>
+        <div class="variant-footer">
+          <button class="btn-check btn-small" type="button" data-check="v1">Проверить вариант 1</button>
+        </div>
+      </section>
+
+      <section class="variant" id="v2" aria-labelledby="v2-title">
+        <div class="variant-head">
+          <h2 id="v2-title">Вариант 2 <small>времена · question words · словообразование · лишнее</small></h2>
+          <span class="progress-pill" data-progress="v2">0 / 0</span>
+        </div>
+        <div id="v2-sections"></div>
+        <div class="variant-footer">
+          <button class="btn-check btn-small" type="button" data-check="v2">Проверить вариант 2</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="result-bar" id="resultBar" aria-live="polite">
+      <span id="scoreDisplay">Проверьте ответы</span>
+      <span class="save-state" id="saveState"><span class="dot"></span>Автосохранение включено</span>
+    </div>
+
+    <footer>
+      Тренажёр «БЛОК 3» · <a href="https://github.com/kuchurtep-cpu/block3-trainer">исходный код на GitHub</a>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">Для работы тренажёра включите JavaScript.</p>
+  </noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
