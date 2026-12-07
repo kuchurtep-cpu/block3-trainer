@@ -177,7 +177,7 @@ const VARIANTS = [
       {
         id: "extra",
         title: "ЛИШНЕЕ СЛОВО",
-        hint: "Впиши лишнее слово. В одном предложении их два — впиши оба через пробел или запятую в любом порядке.",
+        hint: "Впиши лишнее слово. В одном предложении их два — для них даны два отдельных поля, порядок не важен.",
         items: [
           {
             type: "extra",
@@ -192,7 +192,7 @@ const VARIANTS = [
           {
             type: "extra",
             text: "The flight attendants provided excellent service, and the in-flight entertainment was helped to pass the time.",
-            answers: ["was helped"]
+            answers: ["was"]
           },
           {
             type: "extra",
@@ -208,6 +208,7 @@ const VARIANTS = [
             type: "extra",
             text: "These ongoing disagreements show just how complex and such challenging it is to create a system that have truly serves the needs of learners.",
             note: "2 лишних слова",
+            slots: 2,
             answers: ["such", "have"]
           },
           {
@@ -306,6 +307,16 @@ function isWordsAnswerCorrect(value, answers) {
   return tokens.length === 0;
 }
 
+function extraKeys(item) {
+  return item.slots === 2 ? [item.id + "-1", item.id + "-2"] : [item.id];
+}
+
+function extraInputs(item, el) {
+  return extraKeys(item)
+    .map(key => el.querySelector(`input[type="text"][data-key="${key}"]`))
+    .filter(Boolean);
+}
+
 function answerText(item) {
   if (item.answers.length === 1) return item.answers[0];
   if (item.type === "extra") return item.answers.join(", ");
@@ -331,6 +342,34 @@ function migratePairAnswers() {
         }
         delete store.answers[oldA];
         delete store.answers[oldB];
+      });
+    });
+  });
+  if (changed) persist(false);
+}
+
+function migrateExtraAnswers() {
+  let changed = false;
+  VARIANTS.forEach(variant => {
+    variant.sections.forEach(section => {
+      section.items.forEach(item => {
+        if (item.type !== "extra" || item.slots !== 2) return;
+        const keys = extraKeys(item);
+        const hasNewAnswers = keys.some(key => store.answers[key] != null);
+        const old = store.answers[item.id];
+        if (!hasNewAnswers && old != null) {
+          const values = (Array.isArray(old) ? old.join(" ") : String(old))
+            .replace(/[,;]+/g, " ")
+            .split(/\s+/)
+            .filter(Boolean);
+          if (values.length >= keys.length) {
+            keys.forEach((key, index) => {
+              store.answers[key] = values[index];
+            });
+            changed = true;
+          }
+        }
+        delete store.answers[item.id];
       });
     });
   });
@@ -455,10 +494,17 @@ function renderItem(item, index) {
   }
 
   if (item.type === "extra") {
+    const keys = extraKeys(item);
+    const fields = keys.map((key, index) => {
+      const label = keys.length === 2
+        ? (index === 0 ? "1-е лишнее слово" : "2-е лишнее слово")
+        : "Лишнее слово";
+      return `<label>${label} ${inputHtml(key, label, item.placeholder || "слово")}</label>`;
+    }).join("");
     return `<div class="task-item" data-item-id="${item.id}">
       <div class="task-text">${number}. ${item.text}${hint}${note}</div>
       <div class="answer-line">
-        <label>Лишнее слово ${inputHtml(item.id, "Лишнее слово", item.placeholder || "лишнее слово")}</label>
+        ${fields}
       </div>
       ${feedback}
     </div>`;
@@ -515,8 +561,11 @@ function checkItem(item) {
   }
 
   if (item.type === "extra") {
-    const input = el.querySelector('input[type="text"]');
-    return !!input && isWordsAnswerCorrect(input.value, item.answers);
+    const inputs = extraInputs(item, el);
+    const values = inputs.map(input => input.value).join(" ");
+    return inputs.length === extraKeys(item).length
+      && inputs.every(input => input.value.trim() !== "")
+      && isWordsAnswerCorrect(values, item.answers);
   }
 
   if (item.type === "select") {
@@ -578,15 +627,36 @@ function markItem(item) {
     feedback.textContent = ok ? "✔ Верно" : "✘ Правильно: " + answerText(item);
   }
 
-  if (item.type === "text" || item.type === "pair" || item.type === "extra") {
+  if (item.type === "text" || item.type === "pair") {
     el.querySelectorAll('input[type="text"]').forEach(input => {
-      const good = item.type === "extra"
-        ? isWordsAnswerCorrect(input.value, item.answers)
-        : isCorrect(input.value, item.answers);
+      const good = isCorrect(input.value, item.answers);
       input.classList.toggle("right", good);
       input.classList.toggle("wrong", !good);
       input.style.borderColor = good ? OK_COLOR : ERR_COLOR;
     });
+  }
+
+  if (item.type === "extra") {
+    const inputs = extraInputs(item, el);
+    if (item.slots === 2) {
+      const expected = item.answers.map(norm);
+      const used = new Set();
+      inputs.forEach(input => {
+        const value = norm(input.value);
+        const good = value !== "" && expected.includes(value) && !used.has(value);
+        if (good) used.add(value);
+        input.classList.toggle("right", good);
+        input.classList.toggle("wrong", !good);
+        input.style.borderColor = good ? OK_COLOR : ERR_COLOR;
+      });
+    } else {
+      inputs.forEach(input => {
+        const good = isWordsAnswerCorrect(input.value, item.answers);
+        input.classList.toggle("right", good);
+        input.classList.toggle("wrong", !good);
+        input.style.borderColor = good ? OK_COLOR : ERR_COLOR;
+      });
+    }
   }
 
   if (item.type === "select") {
@@ -650,9 +720,14 @@ function isAnswered(item) {
   const el = itemElement(item);
   if (!el) return false;
 
-  if (item.type === "text" || item.type === "extra") {
+  if (item.type === "text") {
     const input = el.querySelector('input[type="text"]');
     return !!input && input.value.trim() !== "";
+  }
+  if (item.type === "extra") {
+    const inputs = extraInputs(item, el);
+    return inputs.length === extraKeys(item).length
+      && inputs.every(input => input.value.trim() !== "");
   }
   if (item.type === "pair") {
     const input = el.querySelector('input[type="text"]');
@@ -789,6 +864,7 @@ document.querySelectorAll("[data-check]").forEach(button => {
 });
 
 migratePairAnswers();
+migrateExtraAnswers();
 renderAll();
 restoreAnswers();
 updateProgress();
