@@ -11,31 +11,31 @@ const VARIANTS = [
       {
         id: "rise",
         title: "RISE / RAISE / INCREASE",
-        hint: "Впиши нужную форму глагола.",
+        hint: "Выбери нужную форму глагола.",
         items: [
-          {type: "text", text: "He {} his hand every time the teacher asks a question.", answers: ["raises"]},
-          {type: "text", text: "The sun {} in the east every morning.", answers: ["rises"]},
-          {type: "text", text: "We are trying to {} money for the school library.", answers: ["raise"]},
-          {type: "text", text: "Farmers in this region {} cattle for a living.", answers: ["raise"]},
-          {type: "text", text: "Prices have {} sharply this year due to inflation.", answers: ["risen"]},
-          {type: "text", text: "The population is {} rapidly in urban areas.", answers: ["increasing"]},
-          {type: "text", text: "Sales have {} by 20% since last quarter.", answers: ["increased"]},
-          {type: "text", text: "He {} from his chair to greet the guests.", answers: ["rose"]},
-          {type: "text", text: "The company plans to {} its production next year.", answers: ["increase"]},
-          {type: "text", text: "She has {} kids who are now successful professionals.", answers: ["raised"]},
-          {type: "text", text: "They have significantly {} the budget for education.", answers: ["increased"]},
-          {type: "text", text: "The teacher {} an important question during the meeting.", answers: ["raised"]},
-          {type: "text", text: "Smoke was {} from the chimney.", answers: ["rising"]}
+          {type: "select", text: "He {} his hand every time the teacher asks a question.", options: ["raises", "rises", "increases"], answers: ["raises"]},
+          {type: "select", text: "The sun {} in the east every morning.", options: ["rises", "raises", "increases"], answers: ["rises"]},
+          {type: "select", text: "We are trying to {} money for the school library.", options: ["raise", "rise", "increase"], answers: ["raise"]},
+          {type: "select", text: "Farmers in this region {} cattle for a living.", options: ["raise", "rise", "increase"], answers: ["raise"]},
+          {type: "select", text: "Prices have {} sharply this year due to inflation.", options: ["risen", "raised", "rising"], answers: ["risen"]},
+          {type: "select", text: "The population is {} rapidly in urban areas.", options: ["increasing", "raising", "risen"], answers: ["increasing"]},
+          {type: "select", text: "Sales have {} by 20% since last quarter.", options: ["increased", "raised", "increasing"], answers: ["increased"]},
+          {type: "select", text: "He {} from his chair to greet the guests.", options: ["rose", "raised", "risen"], answers: ["rose"]},
+          {type: "select", text: "The company plans to {} its production next year.", options: ["increase", "rise", "risen"], answers: ["increase"]},
+          {type: "select", text: "She has {} kids who are now successful professionals.", options: ["raised", "risen", "rose"], answers: ["raised"]},
+          {type: "select", text: "They have significantly {} the budget for education.", options: ["increased", "risen", "rising"], answers: ["increased"]},
+          {type: "select", text: "The teacher {} an important question during the meeting.", options: ["raised", "rose", "risen"], answers: ["raised"]},
+          {type: "select", text: "Smoke was {} from the chimney.", options: ["rising", "raising", "risen"], answers: ["rising"]}
         ]
       },
       {
         id: "prepositions",
         title: "PREPOSITIONS (B1–B3)",
-        hint: "Впиши предлог. В некоторых заданиях нужны два слова.",
+        hint: "Впиши предлог. В некоторых заданиях нужны два слова. Если предлог не нужен, поставь «-».",
         items: [
           {type: "text", text: "The new policy had a positive effect {} the economy.", answers: ["on"]},
           {type: "text", text: "Fast driving can lead {} terrible accidents.", answers: ["to"]},
-          {type: "text", text: "I can't put {} this noise anymore.", answers: ["up with"], placeholder: "up with"},
+          {type: "text", text: "I can't put {} this noise anymore.", answers: ["up with"]},
           {type: "text", text: "She has a natural talent {} drawing landscapes.", answers: ["for"]},
           {type: "text", text: "The security guard prevented us {} entering the building.", answers: ["from"]},
           {type: "text", text: "We must prevent him {} making a mistake.", answers: ["from"]},
@@ -47,7 +47,7 @@ const VARIANTS = [
           {type: "text", text: "I need some advice {} how to fix this computer.", answers: ["on"]},
           {type: "text", text: "I will limit my answer {} three main points.", answers: ["to"]},
           {type: "text", text: "The manager refused to comment {} the recent scandal.", answers: ["on"]},
-          {type: "text", text: "Bad weather caused a lot of damage {} the village.", answers: ["to"]}
+          {type: "text", text: "Bad weather caused {} a lot of damage to the village.", answers: ["-"]}
         ]
       },
       {
@@ -60,16 +60,16 @@ const VARIANTS = [
           {type: "text", text: "The {} number of cars in the city center causes heavy traffic jams every morning.", hint: "INCREASE", answers: ["increasing"]},
           {type: "text", text: "Please write a short {} of your hometown for the school magazine.", hint: "DESCRIBE", answers: ["description"]},
           {type: "text", text: "It is {} to leave medicines within reach of small children.", hint: "DANGER", answers: ["dangerous"]},
-          {type: "text", text: "The police found the suspect in all the {} of stolen jewelry.", hint: "POSSESS", answers: ["possession"]},
+          {type: "text", text: "The police found the suspect in all the {} of stolen jewelry.", hint: "POSSESS", answers: ["possessions"]},
           {type: "text", text: "It is becoming {} difficult to find a quiet place to study these days.", hint: "INCREASE", answers: ["increasingly"]},
           {type: "text", text: "The giant panda is an {} species, so we must protect its natural habitat.", hint: "DANGER", answers: ["endangered"]},
-          {type: "text", text: "The new management policy led to an {} level of productivity in the company.", hint: "INCREASE", answers: ["increased"]}
+          {type: "text", text: "The new management policy led to an {} level of productivity in the company.", hint: "INCREASE", answers: ["increasing"]}
         ]
       },
       {
         id: "b7-b8",
         title: "B7–B8 · ОДНО СЛОВО — ДВА ПРЕДЛОЖЕНИЯ",
-        hint: "Одно и то же слово подходит в оба предложения. Впиши его в оба поля.",
+        hint: "Одно и то же слово подходит в оба предложения. Впиши его один раз в общее поле.",
         items: [
           {
             type: "pair",
@@ -145,80 +145,20 @@ const VARIANTS = [
       {
         id: "b4-b6",
         title: "B4–B6 · ВОПРОСИТЕЛЬНЫЕ И ОТНОСИТЕЛЬНЫЕ СЛОВА",
-        hint: "Выбери подходящее слово.",
+        hint: "Впиши подходящее вопросительное или относительное слово.",
         items: [
-          {
-            type: "select",
-            text: "{} is she? – She is a medical nurse.",
-            options: ["What", "Who", "How"],
-            answers: ["What"]
-          },
-          {
-            type: "select",
-            text: "{} is no need to take a taxi. The weather is fine.",
-            options: ["There", "It", "That"],
-            answers: ["There"]
-          },
-          {
-            type: "select",
-            text: "Maurice Gatsonides was a Dutch rally driver {} invented the speed cameras which you can see on motorways.",
-            options: ["who", "which", "whose"],
-            answers: ["who"]
-          },
-          {
-            type: "select",
-            text: "He was interested in a historical town the inhabitants of {} had played a significant role in the region's founding.",
-            options: ["which", "whose", "whom"],
-            answers: ["which"]
-          },
-          {
-            type: "select",
-            text: "{} you need is something that makes you smarter and helps you remember better – a piece of chocolate.",
-            options: ["What", "That", "Which"],
-            answers: ["What"]
-          },
-          {
-            type: "select",
-            text: "{} did you meet yesterday with?",
-            options: ["Who", "Whom", "What"],
-            answers: ["Who"]
-          },
-          {
-            type: "select",
-            text: "The book, from {} I took this information, is reliable.",
-            options: ["which", "whom", "whose"],
-            answers: ["which"]
-          },
-          {
-            type: "select",
-            text: "{} is the weather like today?",
-            options: ["What", "Which", "How"],
-            answers: ["What"]
-          },
-          {
-            type: "select",
-            text: "{} is he? – He is my elder brother.",
-            options: ["Who", "What", "Which"],
-            answers: ["Who"]
-          },
-          {
-            type: "select",
-            text: "{} flowers do you like?",
-            options: ["What", "Which", "Whose"],
-            answers: ["What"]
-          },
-          {
-            type: "select",
-            text: "{} tea would you like: green or black?",
-            options: ["Which", "What", "Who"],
-            answers: ["Which"]
-          },
-          {
-            type: "select",
-            text: "{} of you can help me?",
-            options: ["Which", "Who", "Whom"],
-            answers: ["Which"]
-          }
+          {type: "text", text: "{} is she? – She is a medical nurse.", answers: ["What"]},
+          {type: "text", text: "{} is no need to take a taxi. The weather is fine.", answers: ["There"]},
+          {type: "text", text: "Maurice Gatsonides was a Dutch rally driver {} invented the speed cameras which you can see on motorways.", answers: ["who"]},
+          {type: "text", text: "He was interested in a historical town the inhabitants of {} had played a significant role in the region's founding.", answers: ["which"]},
+          {type: "text", text: "{} you need is something that makes you smarter and helps you remember better – a piece of chocolate.", answers: ["What"]},
+          {type: "text", text: "{} did you meet yesterday with?", answers: ["Who"]},
+          {type: "text", text: "The book, from {} I took this information, is reliable.", answers: ["which"]},
+          {type: "text", text: "{} is the weather like today?", answers: ["What"]},
+          {type: "text", text: "{} is he? – He is my elder brother.", answers: ["Who"]},
+          {type: "text", text: "{} flowers do you like?", answers: ["What"]},
+          {type: "text", text: "{} tea would you like: green or black?", answers: ["Which"]},
+          {type: "text", text: "{} of you can help me?", answers: ["Which"]}
         ]
       },
       {
@@ -237,49 +177,42 @@ const VARIANTS = [
       {
         id: "extra",
         title: "ЛИШНЕЕ СЛОВО",
-        hint: "Отметь лишнее слово. В одном предложении их два.",
+        hint: "Впиши лишнее слово. В одном предложении их два — впиши оба через пробел или запятую в любом порядке.",
         items: [
           {
-            type: "multi",
+            type: "extra",
             text: "The sensation of getting into the sky and watching the ground fall away beneath us was such truly unforgettable.",
-            options: ["such", "truly", "unforgettable", "beneath"],
             answers: ["such"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "When it was time to land, I felt a slight jolt as we touched down, and my heart thrilled with the first flight either.",
-            options: ["either", "thrilled", "slight", "touched"],
             answers: ["either"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "The flight attendants provided excellent service, and the in-flight entertainment was helped to pass the time.",
-            options: ["was helped", "provided", "excellent", "attendants"],
             answers: ["was helped"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "I just treated myself to by far the best coffee what I've ever had, and it was nowhere near as expensive as my usual coffee shop!",
-            options: ["what", "that", "by far", "nowhere"],
             answers: ["what"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "If customers want to take them advantage of the free Wi-Fi, there's another penny.",
-            options: ["them", "advantage", "another", "free"],
             answers: ["them"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "These ongoing disagreements show just how complex and such challenging it is to create a system that have truly serves the needs of learners.",
             note: "2 лишних слова",
-            options: ["such", "have", "truly", "serves"],
             answers: ["such", "have"]
           },
           {
-            type: "multi",
+            type: "extra",
             text: "The challenge is finding a balance that prepares students for the future while it also developing their individual talents.",
-            options: ["it", "also", "developing", "balance"],
             answers: ["it"]
           }
         ]
@@ -332,6 +265,7 @@ let store = loadStore();
 const norm = value => String(value == null ? "" : value)
   .toLowerCase()
   .replace(/[’‘`]/g, "'")
+  .replace(/[–—]/g, "-")
   .replace(/\s+/g, " ")
   .trim()
   .replace(/[.,!?;:]+$/, "");
@@ -353,9 +287,54 @@ function isCorrect(value, answers) {
   return normalized !== "" && answers.some(answer => norm(answer) === normalized);
 }
 
+function removePhrase(tokens, phrase) {
+  for (let i = 0; i <= tokens.length - phrase.length; i++) {
+    if (phrase.every((word, index) => tokens[i + index] === word)) {
+      tokens.splice(i, phrase.length);
+      return true;
+    }
+  }
+  return false;
+}
+
+function isWordsAnswerCorrect(value, answers) {
+  const tokens = norm(value).replace(/[,;]+/g, " ").split(/\s+/).filter(Boolean);
+  const expected = answers.map(answer => norm(answer).split(/\s+/).filter(Boolean));
+  for (const phrase of expected) {
+    if (!removePhrase(tokens, phrase)) return false;
+  }
+  return tokens.length === 0;
+}
+
 function answerText(item) {
   if (item.answers.length === 1) return item.answers[0];
+  if (item.type === "extra") return item.answers.join(", ");
   return item.answers.join(" / ");
+}
+
+function migratePairAnswers() {
+  let changed = false;
+  VARIANTS.forEach(variant => {
+    variant.sections.forEach(section => {
+      section.items.forEach(item => {
+        if (item.type !== "pair") return;
+        const oldA = item.id + "-a";
+        const oldB = item.id + "-b";
+        const candidates = [store.answers[oldA], store.answers[oldB]]
+          .filter(value => typeof value === "string" && value.trim() !== "");
+        if (store.answers[item.id] == null && candidates.length) {
+          const first = norm(candidates[0]);
+          if (candidates.every(value => norm(value) === first)) {
+            store.answers[item.id] = candidates[0];
+            changed = true;
+          }
+        }
+        delete store.answers[oldA];
+        delete store.answers[oldB];
+      });
+    });
+  });
+  if (changed) persist(false);
 }
 
 /* ---------- сохранение ---------- */
@@ -401,6 +380,10 @@ function withInput(text, key, label, placeholder) {
   const parts = text.split("{}");
   if (parts.length < 2) return text;
   return parts[0] + inputHtml(key, label, placeholder) + parts.slice(1).join("");
+}
+
+function withGap(text) {
+  return text.replace("{}", '<span class="gap">?</span>');
 }
 
 function selectHtml(item) {
@@ -461,8 +444,21 @@ function renderItem(item, index) {
   if (item.type === "pair") {
     return `<div class="task-item" data-item-id="${item.id}">
       <div class="pair">
-        <div class="task-text">${number}a. ${withInput(item.text, item.id + "-a", "Слово для предложения " + number + "a", "одно слово")}</div>
-        <div class="task-text">${number}b. ${withInput(item.text2, item.id + "-b", "Слово для предложения " + number + "b", "одно слово")}</div>
+        <div class="task-text">${number}a. ${withGap(item.text)}</div>
+        <div class="task-text">${number}b. ${withGap(item.text2)}</div>
+      </div>
+      <div class="answer-line">
+        <label>Общее слово ${inputHtml(item.id, "Общее слово для обоих предложений", "одно слово")}</label>
+      </div>
+      ${feedback}
+    </div>`;
+  }
+
+  if (item.type === "extra") {
+    return `<div class="task-item" data-item-id="${item.id}">
+      <div class="task-text">${number}. ${item.text}${hint}${note}</div>
+      <div class="answer-line">
+        <label>Лишнее слово ${inputHtml(item.id, "Лишнее слово", item.placeholder || "лишнее слово")}</label>
       </div>
       ${feedback}
     </div>`;
@@ -497,7 +493,7 @@ function restoreAnswers() {
     } else if (el.type === "radio") {
       el.checked = el.value === value;
     } else {
-      el.value = value;
+      el.value = Array.isArray(value) ? value.join(", ") : value;
     }
   });
 }
@@ -514,8 +510,13 @@ function checkItem(item) {
   }
 
   if (item.type === "pair") {
-    const inputs = Array.from(el.querySelectorAll('input[type="text"]'));
-    return inputs.length === 2 && inputs.every(input => isCorrect(input.value, item.answers));
+    const input = el.querySelector('input[type="text"]');
+    return !!input && isCorrect(input.value, item.answers);
+  }
+
+  if (item.type === "extra") {
+    const input = el.querySelector('input[type="text"]');
+    return !!input && isWordsAnswerCorrect(input.value, item.answers);
   }
 
   if (item.type === "select") {
@@ -577,9 +578,11 @@ function markItem(item) {
     feedback.textContent = ok ? "✔ Верно" : "✘ Правильно: " + answerText(item);
   }
 
-  if (item.type === "text" || item.type === "pair") {
+  if (item.type === "text" || item.type === "pair" || item.type === "extra") {
     el.querySelectorAll('input[type="text"]').forEach(input => {
-      const good = isCorrect(input.value, item.answers);
+      const good = item.type === "extra"
+        ? isWordsAnswerCorrect(input.value, item.answers)
+        : isCorrect(input.value, item.answers);
       input.classList.toggle("right", good);
       input.classList.toggle("wrong", !good);
       input.style.borderColor = good ? OK_COLOR : ERR_COLOR;
@@ -647,13 +650,13 @@ function isAnswered(item) {
   const el = itemElement(item);
   if (!el) return false;
 
-  if (item.type === "text") {
+  if (item.type === "text" || item.type === "extra") {
     const input = el.querySelector('input[type="text"]');
     return !!input && input.value.trim() !== "";
   }
   if (item.type === "pair") {
-    const inputs = Array.from(el.querySelectorAll('input[type="text"]'));
-    return inputs.length === 2 && inputs.every(input => input.value.trim() !== "");
+    const input = el.querySelector('input[type="text"]');
+    return !!input && input.value.trim() !== "";
   }
   if (item.type === "select") {
     const select = el.querySelector("select");
@@ -785,6 +788,7 @@ document.querySelectorAll("[data-check]").forEach(button => {
   button.addEventListener("click", () => checkVariant(button.dataset.check, false));
 });
 
+migratePairAnswers();
 renderAll();
 restoreAnswers();
 updateProgress();

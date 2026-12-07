@@ -367,6 +367,23 @@ summary:focus-visible {
   border-top: 1px dashed rgba(0, 0, 0, 0.07);
 }
 
+.answer-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.answer-line label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .hint-word {
   display: inline-block;
   background: #d9e6fa;
